@@ -835,11 +835,12 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.2s ease;
+  min-height: 240px;
 }
 
 .reviews-carousel.fading {
-  opacity: 0.35;
+  opacity: 0.25;
 }
 
 .review-card {
@@ -852,6 +853,12 @@ h2 {
   flex-direction: column;
   gap: 1rem;
   min-height: 220px;
+  opacity: 1;
+  transform: none;
+}
+
+.review-card[hidden] {
+  display: none !important;
 }
 
 .review-top {
@@ -922,16 +929,24 @@ h2 {
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
   line-height: 1;
   padding-bottom: 3px;
+  user-select: none;
 }
 
-.carousel-btn:hover {
+.carousel-btn:hover:not(:disabled):not(.is-disabled) {
   background: var(--green);
   border-color: var(--green);
   color: var(--cream);
   transform: scale(1.05);
+}
+
+.carousel-btn:disabled,
+.carousel-btn.is-disabled {
+  opacity: 0.4;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* ---------- News ---------- */

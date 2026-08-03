@@ -98,9 +98,9 @@
     });
   }
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll reveal (not review cards — carousel manages those) ---------- */
   const revealTargets = document.querySelectorAll(
-    ".feature-card, .event-card, .review-card, .news-card, .hours-card, .contact-card, .map-card, .history-plaque, .history-copy, .about-copy"
+    ".feature-card, .event-card, .news-card, .hours-card, .contact-card, .map-card, .history-plaque, .history-copy, .about-copy"
   );
 
   revealTargets.forEach((el) => el.classList.add("reveal"));
@@ -124,8 +124,11 @@
 
   /* ---------- Reviews carousel (pages of 3 / 2 / 1) ---------- */
   if (reviewsCarousel && prevReview && nextReview) {
-    const cards = [...reviewsCarousel.querySelectorAll(".review-card")];
+    const cards = Array.prototype.slice.call(
+      reviewsCarousel.querySelectorAll(".review-card")
+    );
     let page = 0;
+    let animating = false;
 
     function perPage() {
       if (window.matchMedia("(max-width: 720px)").matches) return 1;
@@ -137,47 +140,70 @@
       return Math.max(0, Math.ceil(cards.length / perPage()) - 1);
     }
 
-    function render() {
+    function updateButtons() {
+      const atStart = page <= 0;
+      const atEnd = page >= maxPage();
+      prevReview.disabled = atStart;
+      nextReview.disabled = atEnd;
+      prevReview.setAttribute("aria-disabled", atStart ? "true" : "false");
+      nextReview.setAttribute("aria-disabled", atEnd ? "true" : "false");
+      prevReview.classList.toggle("is-disabled", atStart);
+      nextReview.classList.toggle("is-disabled", atEnd);
+    }
+
+    function showPage(nextPage, animate) {
       const n = perPage();
-      page = Math.min(page, maxPage());
+      const last = maxPage();
+      page = Math.max(0, Math.min(nextPage, last));
       const start = page * n;
       const end = start + n;
 
-      reviewsCarousel.classList.add("fading");
-      window.setTimeout(() => {
-        cards.forEach((card, i) => {
-          card.style.display = i >= start && i < end ? "" : "none";
+      function apply() {
+        cards.forEach(function (card, i) {
+          const on = i >= start && i < end;
+          card.hidden = !on;
+          card.style.display = on ? "flex" : "none";
+          // Clear any leftover reveal animation that would leave opacity: 0
+          card.classList.remove("reveal");
+          card.classList.add("visible");
+          card.style.opacity = on ? "1" : "";
+          card.style.transform = on ? "none" : "";
         });
         reviewsCarousel.classList.remove("fading");
-      }, 180);
+        updateButtons();
+        animating = false;
+      }
 
-      prevReview.disabled = page === 0;
-      nextReview.disabled = page >= maxPage();
-      prevReview.style.opacity = page === 0 ? "0.4" : "1";
-      nextReview.style.opacity = page >= maxPage() ? "0.4" : "1";
+      if (animate) {
+        animating = true;
+        reviewsCarousel.classList.add("fading");
+        window.setTimeout(apply, 160);
+      } else {
+        apply();
+      }
     }
 
-    prevReview.addEventListener("click", () => {
-      if (page > 0) {
-        page -= 1;
-        render();
-      }
+    prevReview.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (animating || page <= 0) return;
+      showPage(page - 1, true);
     });
 
-    nextReview.addEventListener("click", () => {
-      if (page < maxPage()) {
-        page += 1;
-        render();
-      }
+    nextReview.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (animating || page >= maxPage()) return;
+      showPage(page + 1, true);
     });
 
     let resizeTimer;
-    window.addEventListener("resize", () => {
+    window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(render, 150);
+      resizeTimer = window.setTimeout(function () {
+        showPage(page, false);
+      }, 150);
     });
 
-    render();
+    showPage(0, false);
   }
 
   /* ---------- Contact form (front-end only) ---------- */

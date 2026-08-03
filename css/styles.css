@@ -831,41 +831,34 @@ h2 {
   color: var(--muted);
 }
 
-.reviews-slider {
+.reviews-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.reviews-grid {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.reviews-viewport {
-  overflow: hidden;
-  width: 100%;
-  min-width: 0;
-}
-
-.reviews-track {
-  display: flex;
-  transition: transform 0.4s var(--ease);
-  will-change: transform;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
 }
 
 .review-card {
   background: var(--white);
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.35rem 1.25rem;
   box-shadow: var(--shadow);
   border: 1px solid rgba(26, 46, 26, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  min-height: 220px;
-  /* 1 card visible by default; JS sets exact flex-basis for multi-card layouts */
-  flex: 0 0 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  margin: 0;
+  gap: 0.85rem;
+  min-height: 0;
   opacity: 1;
+  transform: none;
+}
+
+.review-card.is-hidden {
+  display: none !important;
 }
 
 .review-top {
@@ -918,14 +911,31 @@ h2 {
   flex: 1;
 }
 
+.carousel-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-page {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .carousel-btn {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 2px solid rgba(26, 46, 26, 0.15);
   background: var(--white);
   color: var(--green-deep);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 600;
   cursor: pointer;
   display: flex;
@@ -936,11 +946,6 @@ h2 {
   user-select: none;
   flex-shrink: 0;
   padding: 0;
-  z-index: 2;
-}
-
-.carousel-btn--side {
-  box-shadow: var(--shadow);
 }
 
 .carousel-btn:hover:not(:disabled) {
@@ -954,34 +959,6 @@ h2 {
   opacity: 0.35;
   cursor: not-allowed;
   transform: none;
-}
-
-.carousel-dots {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: rgba(26, 46, 26, 0.2);
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.carousel-dot.is-active {
-  background: var(--burgundy);
-  transform: scale(1.2);
-}
-
-.carousel-dot:hover {
-  background: var(--gold);
 }
 
 /* ---------- News ---------- */
@@ -1418,7 +1395,9 @@ address strong {
     grid-template-columns: repeat(2, 1fr);
   }
 
-
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
   .news-grid {
     grid-template-columns: 1fr;
@@ -1513,38 +1492,8 @@ address strong {
     padding: 0.75rem 1rem;
   }
 
-  .reviews-slider {
+  .reviews-grid {
     grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .carousel-btn--side {
-    justify-self: center;
-  }
-
-  .reviews-slider .carousel-btn--side {
-    width: 44px;
-    height: 44px;
-  }
-
-  /* Stack buttons under the track on small screens */
-  .reviews-slider {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .reviews-viewport {
-    order: 1;
-    flex: 1 1 100%;
-  }
-
-  #prevReview {
-    order: 2;
-  }
-
-  #nextReview {
-    order: 3;
   }
 
   .section {

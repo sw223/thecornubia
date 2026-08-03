@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
   <!-- Demo notice — this is not the official pub website -->
@@ -220,101 +220,165 @@
           </div>
         </div>
 
-        <div class="reviews-slider" id="reviewsSlider" data-index="0">
-          <button type="button" class="carousel-btn carousel-btn--side" id="prevReview" aria-label="Previous reviews">‹</button>
-
-          <div class="reviews-viewport">
-            <div class="reviews-track" id="reviewsTrack">
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#1a73e8">P</div>
-                  <div>
-                    <strong>Paul D</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+        <div class="reviews-wrap">
+          <div class="reviews-grid" id="reviewsGrid">
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#1a73e8">P</div>
+                <div>
+                  <strong>Paul D</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “Tucked away amongst the modern office blocks — once inside this 18th-century pub we found a convivial atmosphere and some lovely features. A great start to our evening in Bristol. Superb selection of ales and real ciders.”
-                </p>
-              </article>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “Tucked away amongst the modern office blocks — once inside this 18th-century pub we found a convivial atmosphere and some lovely features. A great start to our evening in Bristol. Superb selection of ales and real ciders.”
+              </p>
+            </article>
 
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#e37400">J</div>
-                  <div>
-                    <strong>Joe Green</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#e37400">J</div>
+                <div>
+                  <strong>Joe Green</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “Absolutely love the Cornubia — closest pub to my office. Hidden gem, full of character, excellent range of cask ale (eight or nine at any one time), good ciders, and a really good outside bit. Pump clips on the ceiling — classic!”
-                </p>
-              </article>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “Absolutely love the Cornubia — closest pub to my office. Hidden gem, full of character, excellent range of cask ale (eight or nine at any one time), good ciders, and a really good outside bit. Pump clips on the ceiling — classic!”
+              </p>
+            </article>
 
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#188038">G</div>
-                  <div>
-                    <strong>Good Beer Guide visitor</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#188038">G</div>
+                <div>
+                  <strong>Good Beer Guide visitor</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “Enjoyed our visit to this pub which has returned to the Good Beer Guide. Exe Valley Mr Sheppard’s Crook and Severn Vale Severn Sins went down very well. Walls have a great selection of pump clips showcasing micro-breweries.”
-                </p>
-              </article>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “Enjoyed our visit to this pub which has returned to the Good Beer Guide. Exe Valley Mr Sheppard’s Crook and Severn Vale Severn Sins went down very well. Walls have a great selection of pump clips showcasing micro-breweries.”
+              </p>
+            </article>
 
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#9334e6">R</div>
-                  <div>
-                    <strong>Pubs Galore</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#9334e6">R</div>
+                <div>
+                  <strong>Pubs Galore</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “If I kept a top 10 of pubs I’ve enjoyed, this would be a strong contender. Over a thousand beer mats on the walls, superb quality beers, proper fires burning, and a buzzy, chatty room. One brilliant pub.”
-                </p>
-              </article>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “If I kept a top 10 of pubs I’ve enjoyed, this would be a strong contender. Over a thousand beer mats on the walls, superb quality beers, proper fires burning, and a buzzy, chatty room. One brilliant pub.”
+              </p>
+            </article>
 
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#d93025">D</div>
-                  <div>
-                    <strong>Droggs</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#d93025">D</div>
+                <div>
+                  <strong>Droggs</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “Visited twice on a trip to Bristol. The beer is excellent and staff and customers are friendly. A proper decent pub — one of Bristol’s essential visits. Come and enjoy the fantastic beers.”
-                </p>
-              </article>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “Visited twice on a trip to Bristol. The beer is excellent and staff and customers are friendly. A proper decent pub — one of Bristol’s essential visits. Come and enjoy the fantastic beers.”
+              </p>
+            </article>
 
-              <article class="review-card">
-                <div class="review-top">
-                  <div class="avatar" style="--c:#00897b">J</div>
-                  <div>
-                    <strong>Jamie C</strong>
-                    <div class="review-stars">★★★★★</div>
-                  </div>
-                  <span class="review-source">Google</span>
+            <article class="review-card">
+              <div class="review-top">
+                <div class="avatar" style="--c:#00897b">J</div>
+                <div>
+                  <strong>Jamie C</strong>
+                  <div class="review-stars">★★★★★</div>
                 </div>
-                <p>
-                  “A glowing beacon amidst the office blocks. Seek The Cornubia out and have a pint or three. Cosy, welcoming beer-supping paradise — the world’s hysteria seemingly a million miles away. You’ll thank me for it.”
-                </p>
-              </article>
-            </div>
+                <span class="review-source">Google</span>
+              </div>
+              <p>
+                “A glowing beacon amidst the office blocks. Seek The Cornubia out and have a pint or three. Cosy, welcoming beer-supping paradise — the world’s hysteria seemingly a million miles away. You’ll thank me for it.”
+              </p>
+            </article>
           </div>
 
-          <button type="button" class="carousel-btn carousel-btn--side" id="nextReview" aria-label="Next reviews">›</button>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="prevReview" aria-label="Previous reviews">‹</button>
+            <span class="carousel-page" id="reviewPageLabel">1 / 2</span>
+            <button type="button" class="carousel-btn" id="nextReview" aria-label="Next reviews">›</button>
+          </div>
         </div>
 
-        <div class="carousel-dots" id="reviewDots" aria-hidden="true"></div>
+        <!-- Self-contained reviews pager (does not depend on main.js) -->
+        <script>
+          (function () {
+            var grid = document.getElementById("reviewsGrid");
+            var prev = document.getElementById("prevReview");
+            var next = document.getElementById("nextReview");
+            var label = document.getElementById("reviewPageLabel");
+            if (!grid || !prev || !next) return;
+
+            var cards = grid.getElementsByClassName("review-card");
+            var page = 0;
+
+            function perPage() {
+              var w = window.innerWidth || document.documentElement.clientWidth || 1200;
+              if (w <= 720) return 1;
+              if (w <= 960) return 2;
+              return 3;
+            }
+
+            function pageCount() {
+              return Math.max(1, Math.ceil(cards.length / perPage()));
+            }
+
+            function render() {
+              var pp = perPage();
+              var max = pageCount() - 1;
+              if (page > max) page = max;
+              if (page < 0) page = 0;
+
+              var start = page * pp;
+              var end = start + pp;
+              var i;
+              for (i = 0; i < cards.length; i++) {
+                if (i >= start && i < end) {
+                  cards[i].classList.remove("is-hidden");
+                } else {
+                  cards[i].classList.add("is-hidden");
+                }
+              }
+
+              prev.disabled = page <= 0;
+              next.disabled = page >= max;
+              if (label) {
+                label.textContent = page + 1 + " / " + (max + 1);
+              }
+            }
+
+            prev.addEventListener("click", function () {
+              page = page - 1;
+              render();
+            });
+            next.addEventListener("click", function () {
+              page = page + 1;
+              render();
+            });
+
+            var t;
+            window.addEventListener("resize", function () {
+              clearTimeout(t);
+              t = setTimeout(render, 100);
+            });
+
+            render();
+          })();
+        </script>
       </div>
     </section>
 
@@ -449,6 +513,6 @@
 
   <a href="#home" class="to-top" id="toTop" aria-label="Back to top" title="Back to top">↑</a>
 
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
 </body>
 </html>

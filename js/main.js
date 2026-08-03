@@ -11,9 +11,11 @@
   const yearEl = document.getElementById("year");
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
-  const reviewsCarousel = document.getElementById("reviewsCarousel");
+  const reviewsTrack = document.getElementById("reviewsTrack");
+  const reviewsSlider = document.getElementById("reviewsSlider");
   const prevReview = document.getElementById("prevReview");
   const nextReview = document.getElementById("nextReview");
+  const reviewDots = document.getElementById("reviewDots");
 
   /* ---------- Year ---------- */
   if (yearEl) {
@@ -122,88 +124,142 @@
     revealTargets.forEach((el) => el.classList.add("visible"));
   }
 
-  /* ---------- Reviews carousel (pages of 3 / 2 / 1) ---------- */
-  if (reviewsCarousel && prevReview && nextReview) {
-    const cards = Array.prototype.slice.call(
-      reviewsCarousel.querySelectorAll(".review-card")
-    );
-    let page = 0;
-    let animating = false;
+  /* ---------- Reviews slider (pixel widths + translateX) ---------- */
+  if (reviewsTrack && prevReview && nextReview) {
+    var cards = reviewsTrack.querySelectorAll(".review-card");
+    var viewport = reviewsTrack.parentElement;
+    var index = 0;
+    var dots = [];
+    var gap = 20;
 
-    function perPage() {
-      if (window.matchMedia("(max-width: 720px)").matches) return 1;
-      if (window.matchMedia("(max-width: 960px)").matches) return 2;
+    function perView() {
+      var w = window.innerWidth || document.documentElement.clientWidth;
+      if (w <= 720) return 1;
+      if (w <= 960) return 2;
       return 3;
     }
 
-    function maxPage() {
-      return Math.max(0, Math.ceil(cards.length / perPage()) - 1);
+    function maxIndex() {
+      return Math.max(0, cards.length - perView());
     }
 
-    function updateButtons() {
-      const atStart = page <= 0;
-      const atEnd = page >= maxPage();
-      prevReview.disabled = atStart;
-      nextReview.disabled = atEnd;
-      prevReview.setAttribute("aria-disabled", atStart ? "true" : "false");
-      nextReview.setAttribute("aria-disabled", atEnd ? "true" : "false");
-      prevReview.classList.toggle("is-disabled", atStart);
-      nextReview.classList.toggle("is-disabled", atEnd);
+    function cardStep() {
+      if (!cards.length) return 0;
+      return cards[0].offsetWidth + gap;
     }
 
-    function showPage(nextPage, animate) {
-      const n = perPage();
-      const last = maxPage();
-      page = Math.max(0, Math.min(nextPage, last));
-      const start = page * n;
-      const end = start + n;
+    function layoutCards() {
+      if (!viewport || !cards.length) return;
+      var n = perView();
+      var vw = viewport.clientWidth;
+      var width = Math.floor((vw - gap * (n - 1)) / n);
+      if (width < 1) width = vw;
 
-      function apply() {
-        cards.forEach(function (card, i) {
-          const on = i >= start && i < end;
-          card.hidden = !on;
-          card.style.display = on ? "flex" : "none";
-          // Clear any leftover reveal animation that would leave opacity: 0
-          card.classList.remove("reveal");
-          card.classList.add("visible");
-          card.style.opacity = on ? "1" : "";
-          card.style.transform = on ? "none" : "";
-        });
-        reviewsCarousel.classList.remove("fading");
-        updateButtons();
-        animating = false;
-      }
-
-      if (animate) {
-        animating = true;
-        reviewsCarousel.classList.add("fading");
-        window.setTimeout(apply, 160);
-      } else {
-        apply();
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].style.flex = "0 0 " + width + "px";
+        cards[i].style.width = width + "px";
+        cards[i].style.maxWidth = width + "px";
+        cards[i].style.marginRight = i < cards.length - 1 ? gap + "px" : "0px";
+        cards[i].style.boxSizing = "border-box";
       }
     }
 
-    prevReview.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (animating || page <= 0) return;
-      showPage(page - 1, true);
-    });
+    function buildDots() {
+      if (!reviewDots) return;
+      reviewDots.innerHTML = "";
+      dots = [];
+      var count = maxIndex() + 1;
+      for (var i = 0; i < count; i++) {
+        (function (dotIndex) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "carousel-dot" + (dotIndex === index ? " is-active" : "");
+          btn.setAttribute("aria-label", "Go to reviews group " + (dotIndex + 1));
+          btn.addEventListener("click", function () {
+            index = dotIndex;
+            updateUI();
+          });
+          reviewDots.appendChild(btn);
+          dots.push(btn);
+        })(i);
+      }
+    }
 
-    nextReview.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (animating || page >= maxPage()) return;
-      showPage(page + 1, true);
-    });
+    function updateUI() {
+      var max = maxIndex();
+      if (index > max) index = max;
+      if (index < 0) index = 0;
 
-    let resizeTimer;
+      var step = cardStep();
+      reviewsTrack.style.transform = "translate3d(" + -(index * step) + "px, 0, 0)";
+
+      prevReview.disabled = index <= 0;
+      nextReview.disabled = index >= max;
+
+      if (reviewsSlider) {
+        reviewsSlider.setAttribute("data-index", String(index));
+      }
+
+      for (var d = 0; d < dots.length; d++) {
+        if (d === index) dots[d].classList.add("is-active");
+        else dots[d].classList.remove("is-active");
+      }
+    }
+
+    function goNext() {
+      if (index < maxIndex()) {
+        index += 1;
+        updateUI();
+      }
+    }
+
+    function goPrev() {
+      if (index > 0) {
+        index -= 1;
+        updateUI();
+      }
+    }
+
+    prevReview.onclick = function (e) {
+      e.preventDefault();
+      goPrev();
+      return false;
+    };
+
+    nextReview.onclick = function (e) {
+      e.preventDefault();
+      goNext();
+      return false;
+    };
+
+    if (reviewsSlider) {
+      reviewsSlider.setAttribute("tabindex", "0");
+      reviewsSlider.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          goNext();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          goPrev();
+        }
+      });
+    }
+
+    function refresh() {
+      layoutCards();
+      buildDots();
+      updateUI();
+    }
+
+    refresh();
+    window.setTimeout(refresh, 150);
+    window.setTimeout(refresh, 500);
+
+    var resizeTimer;
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(function () {
-        showPage(page, false);
-      }, 150);
+      resizeTimer = window.setTimeout(refresh, 100);
     });
-
-    showPage(0, false);
   }
 
   /* ---------- Contact form (front-end only) ---------- */
